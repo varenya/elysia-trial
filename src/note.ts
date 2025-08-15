@@ -27,6 +27,11 @@ export const note = new Elysia({ prefix: "/note" })
       }),
     },
   )
+  .guard({
+    params: t.Object({
+      index: t.Number(),
+    }),
+  })
   .get(
     "/:index",
     ({ note, params: { index }, status }) =>
@@ -35,16 +40,10 @@ export const note = new Elysia({ prefix: "/note" })
       params: t.Object({ index: t.Number() }),
     },
   )
-  .delete(
-    "/:index",
-    ({ note, params: { index }, status }) => {
-      if (index in note.data) return note.remove(index);
-      return status(422);
-    },
-    {
-      params: t.Object({ index: t.Number() }),
-    },
-  )
+  .delete("/:index", ({ note, params: { index }, status }) => {
+    if (index in note.data) return note.remove(index);
+    return status(422);
+  })
   .patch(
     "/:index",
     ({ note, params: { index }, body: { data }, status }) => {
@@ -52,7 +51,6 @@ export const note = new Elysia({ prefix: "/note" })
       return status(422);
     },
     {
-      params: t.Object({ index: t.Number() }),
       body: t.Object({ data: t.String() }),
     },
   );
