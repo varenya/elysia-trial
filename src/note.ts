@@ -16,7 +16,7 @@ class Note {
 export const note = new Elysia({ prefix: "/note" })
   .decorate("note", new Note())
   .get("/", ({ note }) => note.data)
-  .post(
+  .put(
     "/",
     ({ note, body: { data } }) => {
       return note.add(data);
